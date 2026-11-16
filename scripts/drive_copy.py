@@ -58,9 +58,9 @@ def summary(log, combined, rc, dry_run, started):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--dry-run', action='store_true')
-    p.add_argument('--seconds', type=int, default=1740)
+    p.add_argument('--seconds', type=int, default=2700)
     args = p.parse_args()
-    if not 1 <= args.seconds <= 1740:
+    if not 1 <= args.seconds <= 2700:
         raise ValueError('INVALID_BUDGET')
     root = Path('.copy-state')
     if not (root / 'filters.txt').is_file():
