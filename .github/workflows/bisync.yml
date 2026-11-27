@@ -1,7 +1,7 @@
 name: Google Drive to Koofr Backup
 on:
   schedule:
-    - cron: '0 19 * * *' # 02:00 Vietnam, unchanged
+    - cron: '17 19 * * *' # 02:17 Vietnam, offset from hour boundary
   workflow_dispatch:
     inputs:
       dry_run:

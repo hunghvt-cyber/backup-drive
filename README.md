@@ -13,7 +13,7 @@ Chủ hệ thống chọn **Drive là nguồn chuẩn; Koofr chỉ nhận bản 
 
 ## Vận hành
 
-Workflow giữ đường dẫn `.github/workflows/bisync.yml` để tương thích báo cáo, nhưng tên hiển thị là **Google Drive to Koofr Backup**. Lịch vẫn `0 19 * * *` UTC, dự kiến **02:00 Việt Nam**; GitHub có thể chạy trễ. Giữ 55 phút/job, 45 phút cho mỗi lượt rclone cộng dự phòng dừng/lưu báo cáo. Copy có thể chạy lại mà không cần dựng baseline; quá thời gian được báo `paused`, workflow không được coi là đã hoàn tất backup.
+Workflow giữ đường dẫn `.github/workflows/bisync.yml` để tương thích báo cáo, nhưng tên hiển thị là **Google Drive to Koofr Backup**. Lịch mỗi ngày là `17 19 * * *` UTC, dự kiến **02:17 Việt Nam**. Lịch được đặt ở phút 17 để tránh mốc đầu giờ; GitHub vẫn có thể chạy trễ. Giữ 55 phút/job, 45 phút cho mỗi lượt rclone cộng dự phòng dừng/lưu báo cáo. Copy có thể chạy lại mà không cần dựng baseline; quá thời gian được báo `paused`, workflow không được coi là đã hoàn tất backup.
 
 `Run workflow` có một tùy chọn `dry_run`: mặc định bật để chỉ xem thử; tắt khi muốn chạy backup thật. Preview không phát báo cáo backup lên GAS. Đợt chuyển đổi đầu tiên đã chạy preview trước rồi mới copy thật. Trigger push một lần được gỡ sau nghiệm thu; hồ sơ `deploy/drive-copy-cutover-20261101.json` giữ lại làm bằng chứng quyết định. Mỗi lượt copy được tối đa 45 phút trong job tối đa 55 phút. Các commit source/tài liệu không tự khởi chạy backup; chỉ còn lịch cũ và Run workflow.
 
